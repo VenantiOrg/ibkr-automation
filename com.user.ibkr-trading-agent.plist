@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.ibkr-trading-agent</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/gursimranbhullar/Documents/Apps/IBKR Automation/run.py</string>
+    </array>
+    
+    <key>WorkingDirectory</key>
+    <string>/Users/gursimranbhullar/Documents/Apps/IBKR Automation</string>
+    
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin</string>
+        <!-- Add your GEMINI_API_KEY here or load from .env -->
+    </dict>
+    
+    <key>RunAtLoad</key>
+    <false/>
+    
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    
+    <key>StandardOutPath</key>
+    <string>/Users/gursimranbhullar/Documents/Apps/IBKR Automation/logs/launchd.out.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/Users/gursimranbhullar/Documents/Apps/IBKR Automation/logs/launchd.err.log</string>
+    
+    <key>ThrottleInterval</key>
+    <integer>60</integer>
+</dict>
+</plist>

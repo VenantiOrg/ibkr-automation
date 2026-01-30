@@ -1,0 +1,90 @@
+# Trading API Configuration
+
+# Gemini API
+gemini:
+  api_key: "${GEMINI_API_KEY}"  # Set via environment variable
+  model: "gemini-2.5-flash"
+
+# DeepSeek API (OpenAI-compatible)
+deepseek:
+  api_key: "sk-edf4bd30ab714e0db4713eec08e3a730"
+  model: "deepseek-chat"  # or "deepseek-reasoner" for R1
+  base_url: "https://api.deepseek.com"
+
+# AI Provider for trading decisions
+ai_provider: "deepseek"  # Options: "gemini", "deepseek"
+
+# Twitter Scraper - Multi-account support
+scraper:
+  # Multiple accounts to monitor
+  accounts:
+    - username: "vulturetrades"
+      enabled: true
+      trust_score: 0.8          # Weight for this account's signals (0.0-1.0)
+      cookies_file: "config/cookies.json"
+    # Add more accounts as needed
+    # - username: "anothertrader"
+    #   enabled: false
+    #   trust_score: 0.6
+    #   cookies_file: "config/cookies_another.json"
+  poll_interval_seconds: 45
+  
+  # Legacy single-account config (still supported)
+  target_account: "vulturetrades"
+  cookies_file: "config/cookies.json"
+
+# IBKR Connection
+ibkr:
+  host: "127.0.0.1"
+  port: 4001  # 7497=TWS Paper, 7496=TWS Live, 4002=Gateway Paper, 4001=Gateway Live
+  client_id: 1
+  paper_trading: true  # Safety flag - set to false for live trading
+
+# Risk Management
+risk:
+  max_position_size_usd: 500
+  daily_loss_limit_usd: 1000
+  max_open_positions: 5
+  duplicate_signal_window_minutes: 60
+  stop_loss_pct: 0.50        # 50% loss triggers stop-loss
+  take_profit_pct: 2.00      # 200% gain triggers take-profit
+
+# Trade Execution
+trading:
+  auto_execute: false  # If false, requires manual approval
+  default_quantity: 1
+  order_type: "MKT"  # MKT or LMT
+  require_market_open: true  # Only trade during market hours
+
+# Notifications
+notifications:
+  enabled: true
+  type: "telegram"  # desktop, telegram, discord
+  telegram_token: "8280317820:AAEuZNO7Ji2LBMgPOrL2g7fA9bvmiKfmKKw"
+  telegram_chat_id: "1487127391"
+  discord_webhook: ""
+
+# Finnhub Real-Time Data
+finnhub:
+  api_key: "d4v554hr01qnm7ppj5jgd4v554hr01qnm7ppj5k0"
+  default_symbols: ["AAPL", "TSLA"]  # Default watched symbols
+  price_change_threshold: 0.01       # 1% triggers signal (fallback)
+  use_ai_trading: true               # Let Gemini decide trades (recommended)
+  ai_check_interval: 10              # Seconds between AI analysis per symbol
+
+# AI Stock Trading (autonomous S&P 100 analysis)
+ai_stock_trader:
+  enabled: true
+  total_budget: 300           # Maximum total investment ($)
+  max_per_trade: 30           # Maximum per stock purchase ($)
+  analysis_interval: 3600     # Analyze every hour (seconds)
+  min_confidence: 65          # Minimum confidence to execute trade
+  stop_loss_pct: -10.0        # Sell if position drops -10%
+  take_profit_pct: 20.0       # Sell if position gains +20%
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/trading.log"
+  max_size_mb: 10
+  backup_count: 5

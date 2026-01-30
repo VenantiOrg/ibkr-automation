@@ -1,0 +1,32 @@
+# Core dependencies
+ib_insync>=0.9.86
+playwright>=1.40.0
+google-generativeai>=0.8.0
+openai>=1.0.0  # For DeepSeek (OpenAI-compatible)
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+pyyaml>=6.0
+aiosqlite>=0.19.0
+python-dotenv>=1.0.0
+
+# Telegram bot
+python-telegram-bot>=21.0
+
+# Retry and utilities
+tenacity>=8.2.0
+
+# Web Dashboard
+fastapi>=0.109.0
+uvicorn>=0.27.0
+jinja2>=3.1.0
+
+# Finnhub real-time data
+finnhub-python>=2.4.0
+websocket-client>=1.7.0
+
+# Development
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Optional: Discord notifications
+# discord.py>=2.3.0
